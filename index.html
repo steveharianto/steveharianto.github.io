@@ -1,0 +1,626 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Steven Harianto — Software Engineer & Data Scientist</title>
+
+        <!-- Typography: Inter for UI, JetBrains Mono for Technical details (Swiss Style) -->
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+        <link
+            href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap"
+            rel="stylesheet"
+        />
+
+        <style>
+            :root {
+                --bg: #0a0a0a;
+                --surface: #111111;
+                --border: #222222;
+                --border-hover: #444444;
+                --text: #ededed;
+                --text-muted: #888888;
+                --accent: #ffffff;
+                --font-sans: "Inter", -apple-system, sans-serif;
+                --font-mono: "JetBrains Mono", monospace;
+            }
+
+            * {
+                margin: 0;
+                padding: 0;
+                box-sizing: border-box;
+            }
+
+            body {
+                font-family: var(--font-sans);
+                background-color: var(--bg);
+                color: var(--text);
+                line-height: 1.6;
+                -webkit-font-smoothing: antialiased;
+            }
+
+            /* Layout: Fixed Sidebar + Scrolling Content */
+            .layout {
+                display: flex;
+                flex-direction: column;
+                max-width: 1100px;
+                margin: 0 auto;
+                padding: 2rem 1.5rem;
+                gap: 4rem;
+            }
+
+            @media (min-width: 768px) {
+                .layout {
+                    flex-direction: row;
+                    padding: 6rem 2rem;
+                    gap: 6rem;
+                }
+            }
+
+            /* Sticky Sidebar */
+            aside {
+                display: flex;
+                flex-direction: column;
+                gap: 2rem;
+                position: relative;
+            }
+
+            @media (min-width: 768px) {
+                aside {
+                    width: 320px;
+                    position: sticky;
+                    top: 6rem;
+                    height: max-content;
+                }
+            }
+
+            h1 {
+                font-size: 1.5rem;
+                font-weight: 600;
+                letter-spacing: -0.02em;
+            }
+
+            .bio {
+                color: var(--text-muted);
+                font-size: 0.95rem;
+            }
+
+            /* Dynamic Clock & Status */
+            .status-block {
+                font-family: var(--font-mono);
+                font-size: 0.75rem;
+                color: var(--text-muted);
+                display: flex;
+                flex-direction: column;
+                gap: 0.25rem;
+            }
+
+            .status-indicator {
+                display: inline-flex;
+                align-items: center;
+                gap: 0.5rem;
+                color: var(--text);
+            }
+
+            .dot {
+                width: 6px;
+                height: 6px;
+                background-color: #22c55e;
+                border-radius: 50%;
+                box-shadow: 0 0 10px rgba(34, 197, 94, 0.4);
+            }
+
+            /* Actions */
+            .actions {
+                display: flex;
+                gap: 1rem;
+                align-items: center;
+                flex-wrap: wrap;
+            }
+
+            button,
+            a.link-btn {
+                font-family: var(--font-sans);
+                background: transparent;
+                color: var(--text);
+                border: 1px solid var(--border);
+                padding: 0.5rem 1rem;
+                border-radius: 6px;
+                font-size: 0.85rem;
+                cursor: pointer;
+                text-decoration: none;
+                transition: all 0.2s ease;
+            }
+
+            button:hover,
+            a.link-btn:hover {
+                border-color: var(--text);
+                background: var(--text);
+                color: var(--bg);
+            }
+
+            /* Scrolling Content Area */
+            main {
+                flex: 1;
+                display: flex;
+                flex-direction: column;
+                gap: 6rem;
+                padding-bottom: 4rem;
+            }
+
+            section {
+                display: flex;
+                flex-direction: column;
+                gap: 2rem;
+            }
+
+            h2 {
+                font-family: var(--font-mono);
+                font-size: 0.8rem;
+                text-transform: uppercase;
+                letter-spacing: 0.1em;
+                color: var(--text-muted);
+                border-bottom: 1px solid var(--border);
+                padding-bottom: 0.75rem;
+            }
+
+            /* Interactive Lists */
+            .list-group {
+                display: flex;
+                flex-direction: column;
+            }
+
+            .list-item {
+                display: flex;
+                flex-direction: column;
+                gap: 0.5rem;
+                padding: 1.5rem 0;
+                border-bottom: 1px solid var(--border);
+                text-decoration: none;
+                color: inherit;
+                transition: opacity 0.2s ease;
+            }
+
+            .list-group:hover .list-item {
+                opacity: 0.3;
+            }
+            .list-group .list-item:hover {
+                opacity: 1;
+                cursor: pointer;
+            }
+
+            .item-header {
+                display: flex;
+                justify-content: space-between;
+                align-items: baseline;
+                flex-wrap: wrap;
+                gap: 0.5rem;
+            }
+
+            .item-title {
+                font-weight: 500;
+                font-size: 1.05rem;
+                display: flex;
+                align-items: center;
+                gap: 0.5rem;
+            }
+
+            .arrow {
+                opacity: 0;
+                transform: translateX(-5px);
+                transition: all 0.2s ease;
+                font-family: var(--font-mono);
+            }
+
+            .list-item:hover .arrow {
+                opacity: 1;
+                transform: translateX(0);
+            }
+
+            .item-meta {
+                font-family: var(--font-mono);
+                font-size: 0.8rem;
+                color: var(--text-muted);
+            }
+
+            .item-desc {
+                color: var(--text-muted);
+                font-size: 0.95rem;
+            }
+
+            .tech-stack {
+                display: flex;
+                flex-wrap: wrap;
+                gap: 0.5rem;
+                margin-top: 0.5rem;
+            }
+
+            .tech-pill {
+                font-family: var(--font-mono);
+                font-size: 0.75rem;
+                padding: 0.2rem 0.6rem;
+                background: var(--surface);
+                border: 1px solid var(--border);
+                border-radius: 4px;
+                color: var(--text-muted);
+            }
+
+            /* Grid for Skills */
+            .skills-grid {
+                display: grid;
+                grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+                gap: 2rem;
+            }
+
+            .skill-category h3 {
+                font-size: 0.9rem;
+                font-weight: 500;
+                margin-bottom: 0.75rem;
+            }
+
+            .skill-category ul {
+                list-style: none;
+                color: var(--text-muted);
+                font-size: 0.9rem;
+                display: flex;
+                flex-direction: column;
+                gap: 0.4rem;
+            }
+
+            /* Scroll Animation Classes */
+            .reveal {
+                opacity: 0;
+                transform: translateY(20px);
+                transition:
+                    opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1),
+                    transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+            }
+
+            .reveal.active {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        </style>
+    </head>
+    <body>
+        <div class="layout">
+            <!-- Fixed Sidebar -->
+            <aside>
+                <div>
+                    <h1>Steven Harianto</h1>
+                    <p class="bio" style="margin-top: 0.5rem">
+                        Citizen Data Scientist & Software Engineer. Building
+                        automated enterprise data solutions and production web
+                        applications.
+                    </p>
+                </div>
+
+                <!-- Live Web Data -->
+                <div class="status-block">
+                    <div class="status-indicator">
+                        <div class="dot"></div>
+                        <span>Available for collab & freelance</span>
+                    </div>
+                    <span
+                        >Surabaya, ID <span id="live-time">--:--:--</span></span
+                    >
+                </div>
+
+                <div class="actions">
+                    <button id="copy-email" onclick="copyEmail()">
+                        Copy Email
+                    </button>
+                    <a
+                        href="https://github.com/steveharianto"
+                        target="_blank"
+                        class="link-btn"
+                        >GitHub</a
+                    >
+                    <a
+                        href="https://linkedin.com/in/steven-harianto"
+                        target="_blank"
+                        class="link-btn"
+                        >LinkedIn</a
+                    >
+                </div>
+            </aside>
+
+            <!-- Scrolling Content -->
+            <main>
+                <section class="reveal">
+                    <h2>Experience</h2>
+                    <div class="list-group">
+                        <div class="list-item">
+                            <div class="item-header">
+                                <span class="item-title"
+                                    >Citizen Data Scientist
+                                    <span class="arrow">-></span></span
+                                >
+                                <span class="item-meta"
+                                    >May 2026 — Present</span
+                                >
+                            </div>
+                            <span
+                                class="item-meta"
+                                style="margin-bottom: 0.5rem"
+                                >PT. Japfa Comfeed Indonesia Tbk</span
+                            >
+                            <p class="item-desc">
+                                Extracting, analyzing, and validating enterprise
+                                data from SAP and Snowflake. Developing
+                                automated reporting solutions, KPIs, and data
+                                pipelines to support operational and management
+                                workflows.
+                            </p>
+                        </div>
+
+                        <div class="list-item">
+                            <div class="item-header">
+                                <span class="item-title"
+                                    >Full Stack Engineer
+                                    <span class="arrow">-></span></span
+                                >
+                                <span class="item-meta"
+                                    >Jan 2025 — Jun 2025</span
+                                >
+                            </div>
+                            <span
+                                class="item-meta"
+                                style="margin-bottom: 0.5rem"
+                                >OKEJOB®</span
+                            >
+                            <p class="item-desc">
+                                Developed and iterated core web applications.
+                                Implemented Point of Sale (POS) systems and
+                                executed complex data migration pipelines.
+                            </p>
+                        </div>
+
+                        <div class="list-item">
+                            <div class="item-header">
+                                <span class="item-title"
+                                    >Frontend Web Developer
+                                    <span class="arrow">-></span></span
+                                >
+                                <span class="item-meta"
+                                    >Jul 2024 — Dec 2024</span
+                                >
+                            </div>
+                            <span
+                                class="item-meta"
+                                style="margin-bottom: 0.5rem"
+                                >Molai.id</span
+                            >
+                            <p class="item-desc">
+                                Built core admin features for a live travel
+                                management platform. Implemented data-heavy
+                                workflows handling hotel inventories, customer
+                                itineraries, and internal tracking systems.
+                            </p>
+                        </div>
+
+                        <div class="list-item">
+                            <div class="item-header">
+                                <span class="item-title"
+                                    >Machine Learning Cohort
+                                    <span class="arrow">-></span></span
+                                >
+                                <span class="item-meta"
+                                    >Feb 2024 — Jul 2024</span
+                                >
+                            </div>
+                            <span
+                                class="item-meta"
+                                style="margin-bottom: 0.5rem"
+                                >Bangkit Academy (Google, Goto, Traveloka)</span
+                            >
+                            <p class="item-desc">
+                                Focused on Machine Learning and Deep Learning
+                                architectures, building diagnostic classifiers
+                                and predictive models using Python and
+                                TensorFlow.
+                            </p>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="reveal">
+                    <h2>Selected Open Source</h2>
+                    <div class="list-group">
+                        <a
+                            href="https://github.com/steveharianto/MaiPet"
+                            target="_blank"
+                            class="list-item"
+                        >
+                            <div class="item-header">
+                                <span class="item-title"
+                                    >MaiPet <span class="arrow">↗</span></span
+                                >
+                            </div>
+                            <p class="item-desc" style="margin-top: 0.25rem">
+                                Full-stack web application designed for digital
+                                pet services, utilizing strict typings and
+                                real-time database management.
+                            </p>
+                            <div class="tech-stack">
+                                <span class="tech-pill">Next.js</span>
+                                <span class="tech-pill">TypeScript</span>
+                                <span class="tech-pill">Supabase</span>
+                            </div>
+                        </a>
+
+                        <a
+                            href="https://github.com/steveharianto/calc-lab"
+                            target="_blank"
+                            class="list-item"
+                        >
+                            <div class="item-header">
+                                <span class="item-title"
+                                    >calc-lab <span class="arrow">↗</span></span
+                                >
+                            </div>
+                            <p class="item-desc" style="margin-top: 0.25rem">
+                                Mini symbolic calculator capable of solving
+                                integrals, derivatives, limits, and sigma
+                                equations directly in the browser.
+                            </p>
+                            <div class="tech-stack">
+                                <span class="tech-pill">JavaScript</span>
+                                <span class="tech-pill">Nerdamer</span>
+                                <span class="tech-pill">HTML/CSS</span>
+                            </div>
+                        </a>
+
+                        <a
+                            href="https://github.com/steveharianto/incrementals"
+                            target="_blank"
+                            class="list-item"
+                        >
+                            <div class="item-header">
+                                <span class="item-title"
+                                    >incrementals
+                                    <span class="arrow">↗</span></span
+                                >
+                            </div>
+                            <p class="item-desc" style="margin-top: 0.25rem">
+                                A lightweight, zero-dependency repository
+                                hosting single-page, web-based incremental and
+                                idle games focused on state management.
+                            </p>
+                            <div class="tech-stack">
+                                <span class="tech-pill">Vanilla JS</span>
+                                <span class="tech-pill">HTML5</span>
+                            </div>
+                        </a>
+                    </div>
+                </section>
+
+                <section class="reveal">
+                    <h2>Technical Arsenal</h2>
+                    <div class="skills-grid">
+                        <div class="skill-category">
+                            <h3>Frontend</h3>
+                            <ul>
+                                <li>React / Next.js</li>
+                                <li>TypeScript / JavaScript</li>
+                                <li>Tailwind CSS</li>
+                                <li>Vue.js / Bootstrap</li>
+                            </ul>
+                        </div>
+                        <div class="skill-category">
+                            <h3>Backend & Data</h3>
+                            <ul>
+                                <li>Python / FastAPI</li>
+                                <li>SQL (MySQL, PostgreSQL)</li>
+                                <li>Supabase</li>
+                                <li>PHP / Laravel</li>
+                            </ul>
+                        </div>
+                        <div class="skill-category">
+                            <h3>Enterprise & AI</h3>
+                            <ul>
+                                <li>SAP (ERP, MM, BW)</li>
+                                <li>Snowflake</li>
+                                <li>AWS / Google Cloud</li>
+                                <li>Machine Learning / Deep Learning</li>
+                            </ul>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="reveal">
+                    <h2>Education & Credentials</h2>
+                    <div class="list-group">
+                        <div
+                            class="list-item"
+                            style="padding-bottom: 0.5rem; border: none"
+                        >
+                            <div class="item-header">
+                                <span class="item-title"
+                                    >B.S. Computer Science (GPA: 3.71)</span
+                                >
+                                <span class="item-meta">May 2026</span>
+                            </div>
+                            <span
+                                class="item-meta"
+                                style="margin-bottom: 0.5rem"
+                                >Institut Sains dan Teknologi Terpadu Surabaya
+                                (iSTTS)</span
+                            >
+                        </div>
+
+                        <div class="tech-stack" style="margin-top: 0">
+                            <span class="tech-pill"
+                                >Google Cloud Essentials</span
+                            >
+                            <span class="tech-pill"
+                                >Kubernetes in Google Cloud</span
+                            >
+                            <span class="tech-pill"
+                                >Dicoding Data Analysis with Python</span
+                            >
+                        </div>
+                    </div>
+                </section>
+            </main>
+        </div>
+
+        <script>
+            // Copy Email Function
+            function copyEmail() {
+                const email = "your.email@example.com"; // Replace with your actual email
+                const btn = document.getElementById("copy-email");
+                navigator.clipboard.writeText(email).then(() => {
+                    const originalText = btn.innerText;
+                    btn.innerText = "Copied!";
+                    btn.style.borderColor = "var(--text)";
+                    btn.style.background = "var(--text)";
+                    btn.style.color = "var(--bg)";
+
+                    setTimeout(() => {
+                        btn.innerText = originalText;
+                        btn.style = "";
+                    }, 2000);
+                });
+            }
+
+            // Dynamic Live Clock synced to Surabaya (WIB / Asia/Jakarta)
+            function updateClock() {
+                const now = new Date();
+                const options = {
+                    timeZone: "Asia/Jakarta",
+                    hour: "2-digit",
+                    minute: "2-digit",
+                    second: "2-digit",
+                    hour12: true,
+                };
+                document.getElementById("live-time").innerText =
+                    now.toLocaleTimeString("en-US", options);
+            }
+            setInterval(updateClock, 1000);
+            updateClock();
+
+            // Scroll Reveal Animation via Intersection Observer
+            const observer = new IntersectionObserver(
+                (entries) => {
+                    entries.forEach((entry) => {
+                        if (entry.isIntersecting) {
+                            entry.target.classList.add("active");
+                            observer.unobserve(entry.target);
+                        }
+                    });
+                },
+                {
+                    root: null,
+                    threshold: 0.1,
+                    rootMargin: "0px 0px -50px 0px",
+                },
+            );
+
+            document.querySelectorAll(".reveal").forEach((el) => {
+                observer.observe(el);
+            });
+        </script>
+    </body>
+</html>
