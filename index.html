@@ -97,6 +97,20 @@
                 -webkit-font-smoothing: antialiased;
             }
 
+            /* 1px Top Reading Progress Bar */
+            .scroll-progress {
+                position: fixed;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 1.5px;
+                background: var(--text);
+                transform: scaleX(0);
+                transform-origin: left center;
+                z-index: 100;
+                pointer-events: none;
+            }
+
             /* Layout: Fixed Sidebar + Scrolling Content */
             .layout {
                 display: flex;
@@ -130,6 +144,25 @@
                     top: 6rem;
                     height: max-content;
                 }
+            }
+
+            .avatar {
+                width: 48px;
+                height: 48px;
+                border-radius: 10px;
+                object-fit: cover;
+                border: 1px solid var(--border);
+                filter: grayscale(100%);
+                margin-bottom: 1rem;
+                display: block;
+                transition:
+                    filter 0.3s ease,
+                    border-color 0.3s ease;
+            }
+
+            .avatar:hover {
+                filter: grayscale(0%);
+                border-color: var(--border-hover);
             }
 
             h1 {
@@ -690,6 +723,7 @@
                     font-size: 10.5pt;
                 }
 
+                .scroll-progress,
                 .actions,
                 .section-nav,
                 .filter-status,
@@ -760,10 +794,23 @@
         </style>
     </head>
     <body>
+        <div
+            class="scroll-progress"
+            id="scroll-progress"
+            aria-hidden="true"
+        ></div>
+
         <div class="layout">
             <!-- Fixed Sidebar -->
             <aside>
                 <div>
+                    <img
+                        src="https://github.com/steveharianto.png?size=96"
+                        alt="Steven Harianto"
+                        width="48"
+                        height="48"
+                        class="avatar"
+                    />
                     <h1>Steven Harianto</h1>
                     <p class="bio">
                         Citizen Data Scientist & Software Engineer. Building
@@ -1334,13 +1381,24 @@
                 });
             }
 
-            // Scroll-Spy for Sticky Sidebar Navigation (handles short bottom section)
+            // Scroll-Spy & Top Reading Progress Bar
             const sections = Array.from(
                 document.querySelectorAll("main section[id]"),
             );
             const navLinks = document.querySelectorAll(".section-nav .nav-link");
+            const progressBar = document.getElementById("scroll-progress");
 
-            function updateActiveNav() {
+            function updateScrollUI() {
+                const maxScroll =
+                    document.documentElement.scrollHeight - window.innerHeight;
+                if (progressBar) {
+                    const progress =
+                        maxScroll > 0
+                            ? Math.min(Math.max(window.scrollY / maxScroll, 0), 1)
+                            : 0;
+                    progressBar.style.transform = `scaleX(${progress})`;
+                }
+
                 if (!sections.length) return;
 
                 const nearBottom =
@@ -1367,13 +1425,13 @@
                 });
             }
 
-            window.addEventListener("scroll", updateActiveNav, {
+            window.addEventListener("scroll", updateScrollUI, {
                 passive: true,
             });
-            window.addEventListener("resize", updateActiveNav, {
+            window.addEventListener("resize", updateScrollUI, {
                 passive: true,
             });
-            updateActiveNav();
+            updateScrollUI();
 
             // Interactive Tech Filter for Featured Projects
             let activeTech = null;
