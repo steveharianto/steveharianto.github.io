@@ -4,6 +4,29 @@
         <meta charset="UTF-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
         <title>Steven Harianto — Software Engineer & Data Scientist</title>
+        <meta
+            name="description"
+            content="Steven Harianto — Citizen Data Scientist & Software Engineer in Surabaya, Indonesia. Building automated enterprise data solutions and production web applications."
+        />
+
+        <!-- Open Graph -->
+        <meta
+            property="og:title"
+            content="Steven Harianto — Software Engineer & Data Scientist"
+        />
+        <meta
+            property="og:description"
+            content="Citizen Data Scientist & Software Engineer. Building automated enterprise data solutions and production web applications."
+        />
+        <meta property="og:type" content="website" />
+        <meta property="og:url" content="https://steveharianto.github.io/" />
+
+        <!-- Favicon -->
+        <link
+            rel="icon"
+            type="image/svg+xml"
+            href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230a0a0a'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='%23ededed' font-family='monospace' font-size='28' font-weight='600'%3ESH%3C/text%3E%3C/svg%3E"
+        />
 
         <!-- Typography: Inter for UI, JetBrains Mono for Technical details (Swiss Style) -->
         <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -84,6 +107,7 @@
             .bio {
                 color: var(--text-muted);
                 font-size: 0.95rem;
+                margin-top: 0.5rem;
             }
 
             /* Dynamic Clock & Status */
@@ -140,6 +164,13 @@
                 color: var(--bg);
             }
 
+            button:focus-visible,
+            a:focus-visible {
+                outline: 2px solid var(--accent);
+                outline-offset: 2px;
+                border-radius: 4px;
+            }
+
             /* Scrolling Content Area */
             main {
                 flex: 1;
@@ -165,7 +196,7 @@
                 padding-bottom: 0.75rem;
             }
 
-            /* Interactive Lists */
+            /* Lists */
             .list-group {
                 display: flex;
                 flex-direction: column;
@@ -182,12 +213,13 @@
                 transition: opacity 0.2s ease;
             }
 
-            .list-group:hover .list-item {
-                opacity: 0.3;
+            /* Interactive dimming scoped strictly to clickable project items */
+            .project-list:hover .project-item {
+                opacity: 0.4;
             }
-            .list-group .list-item:hover {
+
+            .project-list .project-item:hover {
                 opacity: 1;
-                cursor: pointer;
             }
 
             .item-header {
@@ -201,21 +233,50 @@
             .item-title {
                 font-weight: 500;
                 font-size: 1.05rem;
-                display: flex;
+                display: inline-flex;
                 align-items: center;
                 gap: 0.5rem;
+                color: var(--text);
+                text-decoration: none;
+            }
+
+            a.item-title:hover {
+                color: var(--accent);
             }
 
             .arrow {
-                opacity: 0;
-                transform: translateX(-5px);
+                opacity: 0.4;
+                transform: translateX(-2px);
                 transition: all 0.2s ease;
                 font-family: var(--font-mono);
             }
 
-            .list-item:hover .arrow {
+            .project-item:hover .arrow,
+            a.item-title:hover .arrow {
                 opacity: 1;
                 transform: translateX(0);
+            }
+
+            .project-links {
+                display: inline-flex;
+                align-items: center;
+                gap: 0.75rem;
+                font-family: var(--font-mono);
+                font-size: 0.78rem;
+            }
+
+            .project-link {
+                color: var(--text-muted);
+                text-decoration: none;
+                border-bottom: 1px solid transparent;
+                transition:
+                    color 0.2s ease,
+                    border-color 0.2s ease;
+            }
+
+            .project-link:hover {
+                color: var(--text);
+                border-bottom-color: var(--text);
             }
 
             .item-meta {
@@ -224,9 +285,17 @@
                 color: var(--text-muted);
             }
 
+            .item-org {
+                margin-bottom: 0.25rem;
+            }
+
             .item-desc {
                 color: var(--text-muted);
                 font-size: 0.95rem;
+            }
+
+            .project-desc {
+                margin-top: 0.25rem;
             }
 
             .tech-stack {
@@ -244,6 +313,15 @@
                 border: 1px solid var(--border);
                 border-radius: 4px;
                 color: var(--text-muted);
+            }
+
+            .education-item {
+                padding-bottom: 0.5rem;
+                border-bottom: none;
+            }
+
+            .education-certs {
+                margin-top: 0;
             }
 
             /* Grid for Skills */
@@ -281,6 +359,22 @@
                 opacity: 1;
                 transform: translateY(0);
             }
+
+            @media (prefers-reduced-motion: reduce) {
+                .reveal {
+                    opacity: 1;
+                    transform: none;
+                    transition: none;
+                }
+
+                .arrow,
+                .list-item,
+                button,
+                a.link-btn,
+                .project-link {
+                    transition: none;
+                }
+            }
         </style>
     </head>
     <body>
@@ -289,7 +383,7 @@
             <aside>
                 <div>
                     <h1>Steven Harianto</h1>
-                    <p class="bio" style="margin-top: 0.5rem">
+                    <p class="bio">
                         Citizen Data Scientist & Software Engineer. Building
                         automated enterprise data solutions and production web
                         applications.
@@ -308,18 +402,20 @@
                 </div>
 
                 <div class="actions">
-                    <button id="copy-email" onclick="copyEmail()">
+                    <button id="copy-email" type="button" onclick="copyEmail()">
                         Copy Email
                     </button>
                     <a
                         href="https://github.com/steveharianto"
                         target="_blank"
+                        rel="noopener noreferrer"
                         class="link-btn"
                         >GitHub</a
                     >
                     <a
                         href="https://linkedin.com/in/steven-harianto"
                         target="_blank"
+                        rel="noopener noreferrer"
                         class="link-btn"
                         >LinkedIn</a
                     >
@@ -334,16 +430,13 @@
                         <div class="list-item">
                             <div class="item-header">
                                 <span class="item-title"
-                                    >Citizen Data Scientist
-                                    <span class="arrow">-></span></span
+                                    >Citizen Data Scientist</span
                                 >
                                 <span class="item-meta"
                                     >May 2026 — Present</span
                                 >
                             </div>
-                            <span
-                                class="item-meta"
-                                style="margin-bottom: 0.5rem"
+                            <span class="item-meta item-org"
                                 >PT. Japfa Comfeed Indonesia Tbk</span
                             >
                             <p class="item-desc">
@@ -358,18 +451,13 @@
                         <div class="list-item">
                             <div class="item-header">
                                 <span class="item-title"
-                                    >Full Stack Engineer
-                                    <span class="arrow">-></span></span
+                                    >Full Stack Engineer</span
                                 >
                                 <span class="item-meta"
                                     >Jan 2025 — Jun 2025</span
                                 >
                             </div>
-                            <span
-                                class="item-meta"
-                                style="margin-bottom: 0.5rem"
-                                >OKEJOB®</span
-                            >
+                            <span class="item-meta item-org">OKEJOB®</span>
                             <p class="item-desc">
                                 Developed and iterated core web applications.
                                 Implemented Point of Sale (POS) systems and
@@ -380,18 +468,13 @@
                         <div class="list-item">
                             <div class="item-header">
                                 <span class="item-title"
-                                    >Frontend Web Developer
-                                    <span class="arrow">-></span></span
+                                    >Frontend Web Developer</span
                                 >
                                 <span class="item-meta"
                                     >Jul 2024 — Dec 2024</span
                                 >
                             </div>
-                            <span
-                                class="item-meta"
-                                style="margin-bottom: 0.5rem"
-                                >Molai.id</span
-                            >
+                            <span class="item-meta item-org">Molai.id</span>
                             <p class="item-desc">
                                 Built core admin features for a live travel
                                 management platform. Implemented data-heavy
@@ -403,16 +486,13 @@
                         <div class="list-item">
                             <div class="item-header">
                                 <span class="item-title"
-                                    >Machine Learning Cohort
-                                    <span class="arrow">-></span></span
+                                    >Machine Learning Cohort</span
                                 >
                                 <span class="item-meta"
                                     >Feb 2024 — Jul 2024</span
                                 >
                             </div>
-                            <span
-                                class="item-meta"
-                                style="margin-bottom: 0.5rem"
+                            <span class="item-meta item-org"
                                 >Bangkit Academy (Google, Goto, Traveloka)</span
                             >
                             <p class="item-desc">
@@ -426,73 +506,187 @@
                 </section>
 
                 <section class="reveal">
-                    <h2>Selected Open Source</h2>
-                    <div class="list-group">
-                        <a
-                            href="https://github.com/steveharianto/MaiPet"
-                            target="_blank"
-                            class="list-item"
-                        >
+                    <h2>Featured Projects</h2>
+                    <div class="list-group project-list">
+                        <div class="list-item project-item">
                             <div class="item-header">
-                                <span class="item-title"
-                                    >MaiPet <span class="arrow">↗</span></span
+                                <a
+                                    href="https://github.com/steveharianto/FreelanceBase"
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    class="item-title"
+                                    >FreelanceBase
+                                    <span class="arrow">↗</span></a
                                 >
+                                <div class="project-links">
+                                    <a
+                                        href="https://github.com/steveharianto/FreelanceBase"
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                        class="project-link"
+                                        >GitHub ↗</a
+                                    >
+                                </div>
                             </div>
-                            <p class="item-desc" style="margin-top: 0.25rem">
-                                Full-stack web application designed for digital
-                                pet services, utilizing strict typings and
-                                real-time database management.
+                            <p class="item-desc project-desc">
+                                Freelance operations dashboard for managing
+                                schedules, marketing tasks, client revisions,
+                                earnings, and company expenses with interactive
+                                analytics.
                             </p>
                             <div class="tech-stack">
-                                <span class="tech-pill">Next.js</span>
+                                <span class="tech-pill">React</span>
+                                <span class="tech-pill">Vite</span>
+                                <span class="tech-pill">Tailwind CSS</span>
+                                <span class="tech-pill">Firebase</span>
+                                <span class="tech-pill">Chart.js</span>
+                            </div>
+                        </div>
+
+                        <div class="list-item project-item">
+                            <div class="item-header">
+                                <a
+                                    href="https://github.com/steveharianto/MaiPet"
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    class="item-title"
+                                    >MaiPet <span class="arrow">↗</span></a
+                                >
+                                <div class="project-links">
+                                    <a
+                                        href="https://steveharianto.github.io/MaiPet/"
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                        class="project-link"
+                                        >Live Demo ↗</a
+                                    >
+                                    <a
+                                        href="https://github.com/steveharianto/MaiPet"
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                        class="project-link"
+                                        >GitHub ↗</a
+                                    >
+                                </div>
+                            </div>
+                            <p class="item-desc project-desc">
+                                Web marketplace and classifieds platform for
+                                browsing and posting pet listings with category
+                                filters, location autocomplete, and Supabase
+                                auth.
+                            </p>
+                            <div class="tech-stack">
+                                <span class="tech-pill">React</span>
                                 <span class="tech-pill">TypeScript</span>
+                                <span class="tech-pill">Vite</span>
+                                <span class="tech-pill">Bootstrap</span>
                                 <span class="tech-pill">Supabase</span>
                             </div>
-                        </a>
+                        </div>
 
-                        <a
-                            href="https://github.com/steveharianto/calc-lab"
-                            target="_blank"
-                            class="list-item"
-                        >
+                        <div class="list-item project-item">
                             <div class="item-header">
-                                <span class="item-title"
-                                    >calc-lab <span class="arrow">↗</span></span
+                                <a
+                                    href="https://github.com/steveharianto/kopituan"
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    class="item-title"
+                                    >KopiTuan <span class="arrow">↗</span></a
                                 >
+                                <div class="project-links">
+                                    <a
+                                        href="https://github.com/steveharianto/kopituan"
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                        class="project-link"
+                                        >GitHub ↗</a
+                                    >
+                                </div>
                             </div>
-                            <p class="item-desc" style="margin-top: 0.25rem">
-                                Mini symbolic calculator capable of solving
-                                integrals, derivatives, limits, and sigma
-                                equations directly in the browser.
+                            <p class="item-desc project-desc">
+                                Flutter mobile app built with BLoC and
+                                Repository architecture for managing coffee
+                                distribution orders, real-time stock summaries,
+                                and delivery routes.
                             </p>
                             <div class="tech-stack">
+                                <span class="tech-pill">Flutter</span>
+                                <span class="tech-pill">BLoC</span>
+                                <span class="tech-pill">Firebase</span>
+                                <span class="tech-pill">flutter_map</span>
+                            </div>
+                        </div>
+
+                        <div class="list-item project-item">
+                            <div class="item-header">
+                                <a
+                                    href="https://github.com/steveharianto/IdleGame"
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    class="item-title"
+                                    >IdleGame <span class="arrow">↗</span></a
+                                >
+                                <div class="project-links">
+                                    <a
+                                        href="https://steveharianto.github.io/IdleGame/"
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                        class="project-link"
+                                        >Live Demo ↗</a
+                                    >
+                                    <a
+                                        href="https://github.com/steveharianto/IdleGame"
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                        class="project-link"
+                                        >GitHub ↗</a
+                                    >
+                                </div>
+                            </div>
+                            <p class="item-desc project-desc">
+                                Lightweight idle clicker game featuring scaling
+                                upgrades, offline progress calculation,
+                                auto-save persistence, and responsive UI.
+                            </p>
+                            <div class="tech-stack">
+                                <span class="tech-pill">React</span>
+                                <span class="tech-pill">Vite</span>
                                 <span class="tech-pill">JavaScript</span>
-                                <span class="tech-pill">Nerdamer</span>
-                                <span class="tech-pill">HTML/CSS</span>
                             </div>
-                        </a>
+                        </div>
 
-                        <a
-                            href="https://github.com/steveharianto/incrementals"
-                            target="_blank"
-                            class="list-item"
-                        >
+                        <div class="list-item project-item">
                             <div class="item-header">
-                                <span class="item-title"
-                                    >incrementals
-                                    <span class="arrow">↗</span></span
+                                <a
+                                    href="https://github.com/Bluskies8/POS"
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    class="item-title"
+                                    >POS <span class="arrow">↗</span></a
                                 >
+                                <div class="project-links">
+                                    <span class="item-meta">Team Project</span>
+                                    <a
+                                        href="https://github.com/Bluskies8/POS"
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                        class="project-link"
+                                        >GitHub ↗</a
+                                    >
+                                </div>
                             </div>
-                            <p class="item-desc" style="margin-top: 0.25rem">
-                                A lightweight, zero-dependency repository
-                                hosting single-page, web-based incremental and
-                                idle games focused on state management.
+                            <p class="item-desc project-desc">
+                                Full-stack Point of Sale system built
+                                collaboratively with Laravel and React/Node.js
+                                implementations for retail workflows.
                             </p>
                             <div class="tech-stack">
-                                <span class="tech-pill">Vanilla JS</span>
-                                <span class="tech-pill">HTML5</span>
+                                <span class="tech-pill">Laravel</span>
+                                <span class="tech-pill">React</span>
+                                <span class="tech-pill">Tailwind CSS</span>
+                                <span class="tech-pill">Node.js</span>
                             </div>
-                        </a>
+                        </div>
                     </div>
                 </section>
 
@@ -500,12 +694,12 @@
                     <h2>Technical Arsenal</h2>
                     <div class="skills-grid">
                         <div class="skill-category">
-                            <h3>Frontend</h3>
+                            <h3>Frontend & Mobile</h3>
                             <ul>
                                 <li>React / Next.js</li>
                                 <li>TypeScript / JavaScript</li>
-                                <li>Tailwind CSS</li>
-                                <li>Vue.js / Bootstrap</li>
+                                <li>Tailwind CSS / Bootstrap</li>
+                                <li>Flutter (BLoC)</li>
                             </ul>
                         </div>
                         <div class="skill-category">
@@ -513,8 +707,8 @@
                             <ul>
                                 <li>Python / FastAPI</li>
                                 <li>SQL (MySQL, PostgreSQL)</li>
-                                <li>Supabase</li>
-                                <li>PHP / Laravel</li>
+                                <li>Firebase / Supabase</li>
+                                <li>PHP / Laravel / Node.js</li>
                             </ul>
                         </div>
                         <div class="skill-category">
@@ -532,25 +726,20 @@
                 <section class="reveal">
                     <h2>Education & Credentials</h2>
                     <div class="list-group">
-                        <div
-                            class="list-item"
-                            style="padding-bottom: 0.5rem; border: none"
-                        >
+                        <div class="list-item education-item">
                             <div class="item-header">
                                 <span class="item-title"
                                     >B.S. Computer Science (GPA: 3.71)</span
                                 >
                                 <span class="item-meta">May 2026</span>
                             </div>
-                            <span
-                                class="item-meta"
-                                style="margin-bottom: 0.5rem"
+                            <span class="item-meta item-org"
                                 >Institut Sains dan Teknologi Terpadu Surabaya
                                 (iSTTS)</span
                             >
                         </div>
 
-                        <div class="tech-stack" style="margin-top: 0">
+                        <div class="tech-stack education-certs">
                             <span class="tech-pill"
                                 >Google Cloud Essentials</span
                             >
@@ -567,12 +756,13 @@
         </div>
 
         <script>
-            // Copy Email Function
+            // Copy Email Function with fallback
             function copyEmail() {
-                const email = "your.email@example.com"; // Replace with your actual email
+                const email = "steveharianto@gmail.com";
                 const btn = document.getElementById("copy-email");
-                navigator.clipboard.writeText(email).then(() => {
-                    const originalText = btn.innerText;
+                const originalText = btn.innerText;
+
+                const showCopied = () => {
                     btn.innerText = "Copied!";
                     btn.style.borderColor = "var(--text)";
                     btn.style.background = "var(--text)";
@@ -580,9 +770,20 @@
 
                     setTimeout(() => {
                         btn.innerText = originalText;
-                        btn.style = "";
+                        btn.removeAttribute("style");
                     }, 2000);
-                });
+                };
+
+                if (navigator.clipboard && navigator.clipboard.writeText) {
+                    navigator.clipboard
+                        .writeText(email)
+                        .then(showCopied)
+                        .catch(() => {
+                            window.location.href = `mailto:${email}`;
+                        });
+                } else {
+                    window.location.href = `mailto:${email}`;
+                }
             }
 
             // Dynamic Live Clock synced to Surabaya (WIB / Asia/Jakarta)
@@ -602,25 +803,35 @@
             updateClock();
 
             // Scroll Reveal Animation via Intersection Observer
-            const observer = new IntersectionObserver(
-                (entries) => {
-                    entries.forEach((entry) => {
-                        if (entry.isIntersecting) {
-                            entry.target.classList.add("active");
-                            observer.unobserve(entry.target);
-                        }
-                    });
-                },
-                {
-                    root: null,
-                    threshold: 0.1,
-                    rootMargin: "0px 0px -50px 0px",
-                },
-            );
+            const prefersReducedMotion = window.matchMedia(
+                "(prefers-reduced-motion: reduce)",
+            ).matches;
 
-            document.querySelectorAll(".reveal").forEach((el) => {
-                observer.observe(el);
-            });
+            if (prefersReducedMotion || !("IntersectionObserver" in window)) {
+                document.querySelectorAll(".reveal").forEach((el) => {
+                    el.classList.add("active");
+                });
+            } else {
+                const observer = new IntersectionObserver(
+                    (entries) => {
+                        entries.forEach((entry) => {
+                            if (entry.isIntersecting) {
+                                entry.target.classList.add("active");
+                                observer.unobserve(entry.target);
+                            }
+                        });
+                    },
+                    {
+                        root: null,
+                        threshold: 0.1,
+                        rootMargin: "0px 0px -50px 0px",
+                    },
+                );
+
+                document.querySelectorAll(".reveal").forEach((el) => {
+                    observer.observe(el);
+                });
+            }
         </script>
     </body>
 </html>
