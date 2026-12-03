@@ -508,6 +508,71 @@
                 border-bottom-color: var(--text);
             }
 
+            /* Expandable Project Architecture Details */
+            .details-toggle {
+                background: transparent;
+                border: none;
+                padding: 0;
+                font-family: var(--font-mono);
+                font-size: 0.76rem;
+                color: var(--text-muted);
+                cursor: pointer;
+                border-bottom: 1px solid transparent;
+                transition:
+                    color 0.2s ease,
+                    border-color 0.2s ease;
+            }
+
+            .details-toggle:hover,
+            .details-toggle[aria-expanded="true"] {
+                color: var(--text);
+                border-bottom-color: var(--text);
+            }
+
+            .project-details {
+                display: grid;
+                grid-template-rows: 0fr;
+                opacity: 0;
+                transition:
+                    grid-template-rows 0.3s cubic-bezier(0.16, 1, 0.3, 1),
+                    opacity 0.25s ease,
+                    margin-top 0.3s ease;
+                margin-top: 0;
+            }
+
+            .project-details.open {
+                grid-template-rows: 1fr;
+                opacity: 1;
+                margin-top: 0.65rem;
+            }
+
+            .project-details-inner {
+                overflow: hidden;
+            }
+
+            .project-details ul {
+                list-style: none;
+                border-left: 1px solid var(--border);
+                padding-left: 1rem;
+                display: flex;
+                flex-direction: column;
+                gap: 0.35rem;
+                color: var(--text-secondary);
+                font-size: 0.86rem;
+                line-height: 1.55;
+            }
+
+            .project-details li {
+                position: relative;
+            }
+
+            .project-details li::before {
+                content: "—";
+                color: var(--text-dim);
+                margin-right: 0.5rem;
+                font-family: var(--font-mono);
+            }
+
             .item-meta-group {
                 display: inline-flex;
                 align-items: center;
@@ -703,6 +768,8 @@
                 button.action-btn,
                 a.link-btn,
                 .project-link,
+                .details-toggle,
+                .project-details,
                 .tech-pill {
                     transition: none;
                 }
@@ -730,6 +797,7 @@
                 .actions,
                 .section-nav,
                 .filter-status,
+                .details-toggle,
                 .arrow,
                 .dot {
                     display: none !important;
@@ -980,6 +1048,16 @@
                                     >FreelanceBase
                                     <span class="arrow">↗</span></a
                                 >
+                                <div class="project-links">
+                                    <button
+                                        type="button"
+                                        class="details-toggle"
+                                        aria-expanded="false"
+                                        aria-controls="details-freelancebase"
+                                    >
+                                        Details +
+                                    </button>
+                                </div>
                             </div>
                             <p class="item-desc project-desc">
                                 Freelance operations dashboard for managing
@@ -987,6 +1065,31 @@
                                 earnings, and company expenses with interactive
                                 analytics.
                             </p>
+                            <div
+                                id="details-freelancebase"
+                                class="project-details"
+                            >
+                                <div class="project-details-inner">
+                                    <ul>
+                                        <li>
+                                            Modular React architecture with
+                                            dedicated auth contexts, custom
+                                            stats hooks, and protected routes.
+                                        </li>
+                                        <li>
+                                            Firestore security rules and
+                                            structured collections for
+                                            schedules, revisions, earnings, and
+                                            expenses.
+                                        </li>
+                                        <li>
+                                            Interactive financial charts powered
+                                            by Chart.js with date-range
+                                            filtering.
+                                        </li>
+                                    </ul>
+                                </div>
+                            </div>
                             <div class="tech-stack">
                                 <button
                                     type="button"
@@ -1043,6 +1146,14 @@
                                         class="project-link"
                                         >Live Demo ↗</a
                                     >
+                                    <button
+                                        type="button"
+                                        class="details-toggle"
+                                        aria-expanded="false"
+                                        aria-controls="details-maipet"
+                                    >
+                                        Details +
+                                    </button>
                                 </div>
                             </div>
                             <p class="item-desc project-desc">
@@ -1051,6 +1162,27 @@
                                 filters, location autocomplete, and Supabase
                                 auth.
                             </p>
+                            <div id="details-maipet" class="project-details">
+                                <div class="project-details-inner">
+                                    <ul>
+                                        <li>
+                                            Typed React + TypeScript components
+                                            for pet cards, category filtering,
+                                            detail views, and ad posting.
+                                        </li>
+                                        <li>
+                                            Integrated location autocomplete and
+                                            autosuggest inputs for faster
+                                            listing creation.
+                                        </li>
+                                        <li>
+                                            Supabase authentication and listing
+                                            storage, deployed live on GitHub
+                                            Pages.
+                                        </li>
+                                    </ul>
+                                </div>
+                            </div>
                             <div class="tech-stack">
                                 <button
                                     type="button"
@@ -1099,6 +1231,16 @@
                                     class="item-title"
                                     >KopiTuan <span class="arrow">↗</span></a
                                 >
+                                <div class="project-links">
+                                    <button
+                                        type="button"
+                                        class="details-toggle"
+                                        aria-expanded="false"
+                                        aria-controls="details-kopituan"
+                                    >
+                                        Details +
+                                    </button>
+                                </div>
                             </div>
                             <p class="item-desc project-desc">
                                 Flutter mobile app built with BLoC and
@@ -1106,6 +1248,27 @@
                                 distribution orders, real-time stock summaries,
                                 and delivery routes.
                             </p>
+                            <div id="details-kopituan" class="project-details">
+                                <div class="project-details-inner">
+                                    <ul>
+                                        <li>
+                                            Clean BLoC + Repository separation
+                                            across auth and dashboard state
+                                            layers.
+                                        </li>
+                                        <li>
+                                            Real-time stock summaries and order
+                                            history backed by Cloud Firestore
+                                            and Google Sign-In.
+                                        </li>
+                                        <li>
+                                            Interactive delivery route mapping
+                                            and geolocation via flutter_map and
+                                            geolocator.
+                                        </li>
+                                    </ul>
+                                </div>
+                            </div>
                             <div class="tech-stack">
                                 <button
                                     type="button"
@@ -1155,6 +1318,14 @@
                                         class="project-link"
                                         >Live Demo ↗</a
                                     >
+                                    <button
+                                        type="button"
+                                        class="details-toggle"
+                                        aria-expanded="false"
+                                        aria-controls="details-idlegame"
+                                    >
+                                        Details +
+                                    </button>
                                 </div>
                             </div>
                             <p class="item-desc project-desc">
@@ -1162,6 +1333,26 @@
                                 upgrades, offline progress calculation,
                                 auto-save persistence, and responsive UI.
                             </p>
+                            <div id="details-idlegame" class="project-details">
+                                <div class="project-details-inner">
+                                    <ul>
+                                        <li>
+                                            Four scaling upgrade tiers (Clicker,
+                                            Farm, Mine, Factory) with compact
+                                            K/M/B/T number formatting.
+                                        </li>
+                                        <li>
+                                            10-second auto-save via localStorage
+                                            plus offline progress calculation on
+                                            return.
+                                        </li>
+                                        <li>
+                                            Lightweight Vite + React bundle
+                                            deployed live to GitHub Pages.
+                                        </li>
+                                    </ul>
+                                </div>
+                            </div>
                             <div class="tech-stack">
                                 <button
                                     type="button"
@@ -1198,6 +1389,14 @@
                                 >
                                 <div class="project-links">
                                     <span class="item-meta">Team Project</span>
+                                    <button
+                                        type="button"
+                                        class="details-toggle"
+                                        aria-expanded="false"
+                                        aria-controls="details-pos"
+                                    >
+                                        Details +
+                                    </button>
                                 </div>
                             </div>
                             <p class="item-desc project-desc">
@@ -1205,6 +1404,23 @@
                                 collaboratively with Laravel and React/Node.js
                                 implementations for retail workflows.
                             </p>
+                            <div id="details-pos" class="project-details">
+                                <div class="project-details-inner">
+                                    <ul>
+                                        <li>
+                                            Dual-stack codebase featuring a
+                                            Laravel 10 + Sanctum app alongside a
+                                            React/Vite + Node.js/Express build.
+                                        </li>
+                                        <li>
+                                            Contributed 95 commits across a
+                                            340+ commit team repository covering
+                                            frontend POS flows and API
+                                            integration.
+                                        </li>
+                                    </ul>
+                                </div>
+                            </div>
                             <div class="tech-stack">
                                 <button
                                     type="button"
@@ -1487,6 +1703,19 @@
                         applyTechFilter(btn.dataset.tech);
                     });
                 });
+
+            // Expandable Project Architecture Details
+            document.querySelectorAll(".details-toggle").forEach((btn) => {
+                btn.addEventListener("click", () => {
+                    const panelId = btn.getAttribute("aria-controls");
+                    const panel = document.getElementById(panelId);
+                    if (!panel) return;
+
+                    const isOpen = panel.classList.toggle("open");
+                    btn.setAttribute("aria-expanded", String(isOpen));
+                    btn.textContent = isOpen ? "Details −" : "Details +";
+                });
+            });
         </script>
     </body>
 </html>
