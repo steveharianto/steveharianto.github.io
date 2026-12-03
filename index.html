@@ -550,27 +550,45 @@
                 overflow: hidden;
             }
 
-            .project-details ul {
-                list-style: none;
-                border-left: 1px solid var(--border);
-                padding-left: 1rem;
+            .spec-list {
                 display: flex;
                 flex-direction: column;
-                gap: 0.35rem;
-                color: var(--text-secondary);
+                gap: 0.45rem;
+                border-left: 1px solid var(--border);
+                padding-left: 1rem;
+            }
+
+            .spec-row {
+                display: grid;
+                grid-template-columns: 92px 1fr;
+                gap: 0.75rem;
                 font-size: 0.86rem;
                 line-height: 1.55;
+                align-items: baseline;
             }
 
-            .project-details li {
-                position: relative;
+            @media (max-width: 480px) {
+                .spec-row {
+                    grid-template-columns: 1fr;
+                    gap: 0.1rem;
+                }
             }
 
-            .project-details li::before {
-                content: "—";
-                color: var(--text-dim);
-                margin-right: 0.5rem;
+            .spec-label {
                 font-family: var(--font-mono);
+                font-size: 0.74rem;
+                color: var(--text-muted);
+                display: flex;
+                justify-content: space-between;
+            }
+
+            .spec-label::after {
+                content: ":";
+                color: var(--text-dim);
+            }
+
+            .spec-value {
+                color: var(--text-secondary);
             }
 
             .item-meta-group {
@@ -1070,24 +1088,43 @@
                                 class="project-details"
                             >
                                 <div class="project-details-inner">
-                                    <ul>
-                                        <li>
-                                            Modular React architecture with
-                                            dedicated auth contexts, custom
-                                            stats hooks, and protected routes.
-                                        </li>
-                                        <li>
-                                            Firestore security rules and
-                                            structured collections for
-                                            schedules, revisions, earnings, and
-                                            expenses.
-                                        </li>
-                                        <li>
-                                            Interactive financial charts powered
-                                            by Chart.js with date-range
-                                            filtering.
-                                        </li>
-                                    </ul>
+                                    <dl class="spec-list">
+                                        <div class="spec-row">
+                                            <dt class="spec-label">Role</dt>
+                                            <dd class="spec-value">
+                                                Solo Developer
+                                            </dd>
+                                        </div>
+                                        <div class="spec-row">
+                                            <dt class="spec-label">Platform</dt>
+                                            <dd class="spec-value">
+                                                Web App (React 18 SPA · Firebase
+                                                Hosting)
+                                            </dd>
+                                        </div>
+                                        <div class="spec-row">
+                                            <dt class="spec-label">
+                                                Core Build
+                                            </dt>
+                                            <dd class="spec-value">
+                                                Lazy-loaded routes with
+                                                AuthProvider &amp; PrivateRoute,
+                                                custom stats hooks, and
+                                                Firestore security rules
+                                            </dd>
+                                        </div>
+                                        <div class="spec-row">
+                                            <dt class="spec-label">
+                                                Highlights
+                                            </dt>
+                                            <dd class="spec-value">
+                                                Business schedules, revision
+                                                tracking, marketing tasks, and
+                                                Chart.js earnings &amp; expense
+                                                analytics
+                                            </dd>
+                                        </div>
+                                    </dl>
                                 </div>
                             </div>
                             <div class="tech-stack">
@@ -1164,23 +1201,42 @@
                             </p>
                             <div id="details-maipet" class="project-details">
                                 <div class="project-details-inner">
-                                    <ul>
-                                        <li>
-                                            Typed React + TypeScript components
-                                            for pet cards, category filtering,
-                                            detail views, and ad posting.
-                                        </li>
-                                        <li>
-                                            Integrated location autocomplete and
-                                            autosuggest inputs for faster
-                                            listing creation.
-                                        </li>
-                                        <li>
-                                            Supabase authentication and listing
-                                            storage, deployed live on GitHub
-                                            Pages.
-                                        </li>
-                                    </ul>
+                                    <dl class="spec-list">
+                                        <div class="spec-row">
+                                            <dt class="spec-label">Role</dt>
+                                            <dd class="spec-value">
+                                                Solo Developer
+                                            </dd>
+                                        </div>
+                                        <div class="spec-row">
+                                            <dt class="spec-label">Platform</dt>
+                                            <dd class="spec-value">
+                                                Web Marketplace (React +
+                                                TypeScript · GitHub Pages)
+                                            </dd>
+                                        </div>
+                                        <div class="spec-row">
+                                            <dt class="spec-label">
+                                                Core Build
+                                            </dt>
+                                            <dd class="spec-value">
+                                                HashRouter SPA with role-guarded
+                                                AdminRoute, typed listing
+                                                components, and Supabase auth
+                                            </dd>
+                                        </div>
+                                        <div class="spec-row">
+                                            <dt class="spec-label">
+                                                Highlights
+                                            </dt>
+                                            <dd class="spec-value">
+                                                Category filtering, location
+                                                autocomplete for ad posting,
+                                                detail views, and admin
+                                                moderation dashboard
+                                            </dd>
+                                        </div>
+                                    </dl>
                                 </div>
                             </div>
                             <div class="tech-stack">
@@ -1250,23 +1306,43 @@
                             </p>
                             <div id="details-kopituan" class="project-details">
                                 <div class="project-details-inner">
-                                    <ul>
-                                        <li>
-                                            Clean BLoC + Repository separation
-                                            across auth and dashboard state
-                                            layers.
-                                        </li>
-                                        <li>
-                                            Real-time stock summaries and order
-                                            history backed by Cloud Firestore
-                                            and Google Sign-In.
-                                        </li>
-                                        <li>
-                                            Interactive delivery route mapping
-                                            and geolocation via flutter_map and
-                                            geolocator.
-                                        </li>
-                                    </ul>
+                                    <dl class="spec-list">
+                                        <div class="spec-row">
+                                            <dt class="spec-label">Role</dt>
+                                            <dd class="spec-value">
+                                                Solo Developer
+                                            </dd>
+                                        </div>
+                                        <div class="spec-row">
+                                            <dt class="spec-label">Platform</dt>
+                                            <dd class="spec-value">
+                                                Cross-Platform Mobile (Flutter ·
+                                                Android / iOS)
+                                            </dd>
+                                        </div>
+                                        <div class="spec-row">
+                                            <dt class="spec-label">
+                                                Core Build
+                                            </dt>
+                                            <dd class="spec-value">
+                                                MultiRepositoryProvider &amp;
+                                                MultiBlocProvider architecture
+                                                (AuthBloc, DashboardBloc) backed
+                                                by Cloud Firestore
+                                            </dd>
+                                        </div>
+                                        <div class="spec-row">
+                                            <dt class="spec-label">
+                                                Highlights
+                                            </dt>
+                                            <dd class="spec-value">
+                                                Google Sign-In, real-time stock
+                                                summaries, order management, and
+                                                live GPS delivery routes via
+                                                flutter_map
+                                            </dd>
+                                        </div>
+                                    </dl>
                                 </div>
                             </div>
                             <div class="tech-stack">
@@ -1335,22 +1411,43 @@
                             </p>
                             <div id="details-idlegame" class="project-details">
                                 <div class="project-details-inner">
-                                    <ul>
-                                        <li>
-                                            Four scaling upgrade tiers (Clicker,
-                                            Farm, Mine, Factory) with compact
-                                            K/M/B/T number formatting.
-                                        </li>
-                                        <li>
-                                            10-second auto-save via localStorage
-                                            plus offline progress calculation on
-                                            return.
-                                        </li>
-                                        <li>
-                                            Lightweight Vite + React bundle
-                                            deployed live to GitHub Pages.
-                                        </li>
-                                    </ul>
+                                    <dl class="spec-list">
+                                        <div class="spec-row">
+                                            <dt class="spec-label">Role</dt>
+                                            <dd class="spec-value">
+                                                Solo Developer
+                                            </dd>
+                                        </div>
+                                        <div class="spec-row">
+                                            <dt class="spec-label">Platform</dt>
+                                            <dd class="spec-value">
+                                                Web Game (React + Vite · GitHub
+                                                Pages)
+                                            </dd>
+                                        </div>
+                                        <div class="spec-row">
+                                            <dt class="spec-label">
+                                                Core Build
+                                            </dt>
+                                            <dd class="spec-value">
+                                                Client-side incremental engine
+                                                with 10-second localStorage
+                                                auto-save and offline delta
+                                                calculation
+                                            </dd>
+                                        </div>
+                                        <div class="spec-row">
+                                            <dt class="spec-label">
+                                                Highlights
+                                            </dt>
+                                            <dd class="spec-value">
+                                                4 scaling upgrade tiers, K/M/B/T
+                                                number formatting, offline
+                                                progress popups, and Chart.js
+                                                earnings &amp; upgrade charts
+                                            </dd>
+                                        </div>
+                                    </dl>
                                 </div>
                             </div>
                             <div class="tech-stack">
@@ -1406,19 +1503,45 @@
                             </p>
                             <div id="details-pos" class="project-details">
                                 <div class="project-details-inner">
-                                    <ul>
-                                        <li>
-                                            Dual-stack codebase featuring a
-                                            Laravel 10 + Sanctum app alongside a
-                                            React/Vite + Node.js/Express build.
-                                        </li>
-                                        <li>
-                                            Contributed 95 commits across a
-                                            340+ commit team repository covering
-                                            frontend POS flows and API
-                                            integration.
-                                        </li>
-                                    </ul>
+                                    <dl class="spec-list">
+                                        <div class="spec-row">
+                                            <dt class="spec-label">Role</dt>
+                                            <dd class="spec-value">
+                                                Team Contributor (95 / 340+
+                                                commits)
+                                            </dd>
+                                        </div>
+                                        <div class="spec-row">
+                                            <dt class="spec-label">Platform</dt>
+                                            <dd class="spec-value">
+                                                Full-Stack Web (Laravel 10 +
+                                                React / Node.js)
+                                            </dd>
+                                        </div>
+                                        <div class="spec-row">
+                                            <dt class="spec-label">
+                                                Core Build
+                                            </dt>
+                                            <dd class="spec-value">
+                                                Dual-stack architecture with
+                                                Redux state management, JWT
+                                                middleware, ORM associations,
+                                                and Laravel Sanctum
+                                            </dd>
+                                        </div>
+                                        <div class="spec-row">
+                                            <dt class="spec-label">
+                                                Highlights
+                                            </dt>
+                                            <dd class="spec-value">
+                                                End-to-end inventory &amp;
+                                                manufacturing workflows: raw
+                                                materials, production, stock
+                                                opname, sales/purchases, and
+                                                returns
+                                            </dd>
+                                        </div>
+                                    </dl>
                                 </div>
                             </div>
                             <div class="tech-stack">
