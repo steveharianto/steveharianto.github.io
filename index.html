@@ -75,8 +75,8 @@
                 flex-direction: column;
                 max-width: 1100px;
                 margin: 0 auto;
-                padding: 2rem 1.5rem;
-                gap: 4rem;
+                padding: 2.75rem 1.25rem;
+                gap: 3rem;
             }
 
             @media (min-width: 768px) {
@@ -247,8 +247,15 @@
                 min-width: 0;
                 display: flex;
                 flex-direction: column;
-                gap: 5.5rem;
-                padding-bottom: 4rem;
+                gap: 3.25rem;
+                padding-bottom: 3rem;
+            }
+
+            @media (min-width: 768px) {
+                main {
+                    gap: 5.5rem;
+                    padding-bottom: 4rem;
+                }
             }
 
             section {
@@ -347,11 +354,26 @@
                 display: flex;
                 flex-direction: column;
                 gap: 0.45rem;
-                padding: 1.5rem 0;
+                padding: 1.25rem 0;
                 border-bottom: 1px solid var(--border);
                 text-decoration: none;
                 color: inherit;
                 transition: opacity 0.2s ease;
+            }
+
+            @media (min-width: 768px) {
+                .list-item {
+                    padding: 1.5rem 0;
+                }
+            }
+
+            .list-group > .list-item:first-child {
+                padding-top: 0;
+            }
+
+            .list-group > .list-item:last-child {
+                border-bottom: none;
+                padding-bottom: 0;
             }
 
             .project-item.filtered-out {
@@ -505,12 +527,12 @@
             }
 
             .education-item {
-                padding-bottom: 0.5rem;
+                padding-bottom: 0;
                 border-bottom: none;
             }
 
             .education-certs {
-                margin-top: 0;
+                margin-top: 0.75rem;
             }
 
             /* Balanced 3-Column Grid for Technical Arsenal */
@@ -1167,7 +1189,7 @@
                                 <li>SAP (ERP, MM, BW)</li>
                                 <li>Snowflake</li>
                                 <li>AWS / Google Cloud</li>
-                                <li>Machine Learning / Deep Learning</li>
+                                <li>ML / Deep Learning</li>
                             </ul>
                         </div>
                     </div>
