@@ -53,6 +53,33 @@
 
             html {
                 scroll-behavior: smooth;
+                color-scheme: dark;
+                scrollbar-width: thin;
+                scrollbar-color: #262626 var(--bg);
+            }
+
+            ::-webkit-scrollbar {
+                width: 8px;
+                height: 8px;
+            }
+
+            ::-webkit-scrollbar-track {
+                background: var(--bg);
+            }
+
+            ::-webkit-scrollbar-thumb {
+                background: #262626;
+                border-radius: 999px;
+                border: 2px solid var(--bg);
+            }
+
+            ::-webkit-scrollbar-thumb:hover {
+                background: #404040;
+            }
+
+            ::selection {
+                background: var(--text);
+                color: var(--bg);
             }
 
             * {
